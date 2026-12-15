@@ -1,0 +1,25 @@
+# ContribDex configuration — https://github.com/Boblebol/contribdex/blob/main/docs/USAGE.md
+theme:
+  preset: collector
+  mode: dark
+
+project:
+  name: BookFlow Studio
+  tagline: Bibliographic CLI to audit, normalize, and enrich ePub & PDF libraries.
+  description: Combines Dublin Core, scene release heuristics, and Open Library enrichment with safe dry-run previews.
+  homepage: https://github.com/Boblebol/bookflow
+  highlights:
+    - Python CLI
+    - Open Library Cache
+    - Dry-Run Safe
+  links:
+    - label: Repository
+      url: https://github.com/Boblebol/bookflow
+
+defaultType: colorless
+types:
+  Boblebol: water
+languageTypes:
+  python: water
+descriptions:
+  Boblebol: "Creator of BookFlow Studio — bibliographic organizer and metadata normalizer for e-readers."

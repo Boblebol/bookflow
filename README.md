@@ -1,157 +1,133 @@
+<div align="center">
+
 # 📚 BookFlow Studio
 
-[![Python Version](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![CLI Tool](https://img.shields.io/badge/CLI-Typer%20%26%20Rich-magenta.svg)](https://typer.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-pytest-brightgreen.svg)](https://docs.pytest.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Bibliographic CLI to audit, standardize naming, and enrich metadata across ePub & PDF libraries.**
 
-> **CLI d'ingénierie bibliographique** pour l'audit, le renommage normalisé et l'enrichissement automatique de métadonnées pour corpus d'ePubs et de PDFs (via Dublin Core, heuristiques de releases scene et API Open Library).
+*Dublin Core & Calibre OPF · Scene release parser · Open Library SQLite cache · Safe `--dry-run` by default.*
+
+<br />
+
+[![CI](https://github.com/Boblebol/bookflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Boblebol/bookflow/actions/workflows/ci.yml)
+[![Branch Guard](https://github.com/Boblebol/bookflow/actions/workflows/branch-guard.yml/badge.svg)](https://github.com/Boblebol/bookflow/actions/workflows/branch-guard.yml)
+[![Release](https://img.shields.io/github/v/release/Boblebol/bookflow?style=flat-square&color=f59e0b)](https://github.com/Boblebol/bookflow/releases)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)](#quickstart-under-30-seconds)
+[![CLI: Typer & Rich](https://img.shields.io/badge/CLI-Typer_%26_Rich-0ea5e9?style=flat-square)](#commands)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6366f1?style=flat-square)](./LICENSE)
+
+<br />
+
+**[✨ Pourquoi BookFlow ?](#-pourquoi-bookflow-)** · **[🏷️ Nommage](#-convention-de-nommage)** · **[⚡ Démarrage 30s](#-démarrage-rapide-en-30-secondes)** · **[🛠️ Commandes](#-commandes)** · **[🏗️ Architecture](#-architecture)**
+
+</div>
 
 ---
 
-## 🎯 Problématique & Solution
+## ✨ Pourquoi BookFlow ?
 
-Dans les bibliothèques d'e-books volumineuses (packs de 6 000+ ePubs, téléchargements communautaires, archives de romans), les fichiers souffrent couramment de :
-- Noms de releases "scene" encombrés : `Bernard.Minier.2020.Le.Commandant.Servaz.T6.La.Vallee.FRENCH.Epub-NoGRP.epub`
-- Métadonnées internes Dublin Core incomplètes ou erratiques.
-- Titres pollués : `Tombes oubliées (French Edition)`.
-- Absence d'indexation des séries et numéros de tomes pour liseuses (Kobo, Kindle, Apple Books).
+Dans les bibliothèques d'e-books volumineuses (packs de 6 000+ ePubs, archives de romans), les fichiers souffrent de noms de releases scene illisibles (`Bernard.Minier.2020.Le.Commandant.Servaz.T6.La.Vallee.FRENCH.Epub-NoGRP.epub`), de métadonnées Dublin Core corrompues et d'absence d'indexation des séries pour liseuses (Kobo, Kindle, Apple Books). **BookFlow Studio** nettoie, enrichit et classe tout en un pipeline sécurisé.
 
-**BookFlow Studio** résout ce défi de bout en bout grâce à un pipeline robuste en 5 phases :
-
-```mermaid
-flowchart TD
-    A["📁 Fichier Source (EPUB / PDF)"] --> B["🔍 Phase 1 : Extraction Interne\n(Dublin Core, Calibre OPF, EPUB3)"]
-    A --> C["🧩 Phase 2 : Parseur Heuristique\n(Tags scene, Détection T1/Tome, Année)"]
-    B --> D["⚖️ Fusion & Arbitrage Métadonnées"]
-    C --> D
-    D --> E{"🌐 Métadonnées Complètes ?"}
-    E -- Non / --enrich --> F["🏛️ API Open Library\n(Search & Works, Cache SQLite)"]
-    E -- Oui --> G["✨ Normalisation Stricte"]
-    F --> G
-    G --> H["🏷️ Nommage Standard :\nPrénom Nom - Série T01 - Titre.epub"]
-    H --> I{"🛡️ Mode d'Exécution"}
-    I -- "--dry-run" --> J["📋 Rapport Prévisualisation Rich"]
-    I -- "--execute" --> K["🚀 Déplacement / Copie Physique\n+ Écriture Métadonnées EPUB"]
-```
+| Pilier | Ce que vous obtenez |
+| :--- | :--- |
+| **🔍 Double Extraction** | Combine les métadonnées internes (Dublin Core, Calibre OPF, EPUB3, PDF) et un parseur heuristique de noms de releases scene (tomes `T1`/`T01`/`Tome 6`, années, groupes). |
+| **🏛️ Enrichissement Open Library** | Interroge l'API Open Library (Search & Works) avec cache SQLite local et tolérance aux pannes réseau. |
+| **🏷️ Nommage Propre & Liseuses** | Génère des noms lisibles préservant accents et apostrophes, et réécrit atomiquement les métadonnées internes (`--write-metadata`). |
+| **🛡️ Sécurité `--dry-run`** | Mode simulation Rich par défaut — aucun fichier n'est déplacé ou modifié sans `--execute`. |
 
 ---
 
 ## 🏷️ Convention de Nommage
 
-BookFlow applique par défaut une convention **lisible, élégante et sans ambiguïté** (`--naming-style standard`), préservant les prénoms, les accents et les apostrophes :
+BookFlow applique par défaut le style `standard` (recommandé pour Finder, Kobo, Kindle et Calibre) :
 
-### 1. Style Standard (Par défaut — recommandé pour Finder, liseuses & Calibre)
-- **Avec Série & Tome :**
-  ```text
-  Prénom Nom - Série T01 - Titre.epub
-  ```
-  *Exemples :*
-  - `Bernard Minier - Le Commandant Servaz T06 - La Vallée.epub`
-  - `Jean-Christophe Grangé - Sans Soleil T01 - Disco Inferno.epub`
-  - `Douglas Preston & Lincoln Child - Nora Kelly T01 - Tombes Oubliées.epub`
-  - `Isaac Asimov - Fondation T01 - Fondation.epub`
-
-- **Sans Série (One-shot) :**
-  ```text
-  Prénom Nom - Titre.epub
-  ```
-  *Exemples :*
-  - `Alain Damasio - La Horde du Contrevent.epub`
-  - `Bruce Benamran - L'Ultime Expérience.epub`
-
-### 2. Styles Alternatifs Disponibles (`--naming-style`)
-- **`--naming-style bracket`** : `Prénom Nom - [Série 01] - Titre.epub`
-- **`--naming-style posix`** : `Nom_Série_01_Titre.epub` (slug sans espace)
+| Type | Format | Exemples |
+| :--- | :--- | :--- |
+| **Avec Série & Tome** | `Prénom Nom - Série T01 - Titre.epub` | `Bernard Minier - Le Commandant Servaz T06 - La Vallée.epub`<br/>`Isaac Asimov - Fondation T01 - Fondation.epub` |
+| **One-shot** | `Prénom Nom - Titre.epub` | `Alain Damasio - La Horde du Contrevent.epub`<br/>`Bruce Benamran - L'Ultime Expérience.epub` |
+| **Styles alternatifs** | `--naming-style bracket` · `posix` | `Prénom Nom - [Série 01] - Titre.epub` · `Nom_Série_01_Titre.epub` |
 
 ---
 
-## 🚀 Installation & Démarrage Rapide
+## ⚡ Démarrage Rapide (en 30 Secondes)
 
-### Prérequis
-- Python 3.11+
-- [`uv`](https://docs.astral.sh/uv/) (recommandé pour la rapidité)
+**Prérequis :** Python `3.11+` et [`uv`](https://docs.astral.sh/uv/) (recommandé).
 
-### 1. Installation globale CLI via `uv tool`
 ```bash
+# 1. Cloner et installer le CLI globalement via uv tool
 git clone https://github.com/Boblebol/bookflow.git
 cd bookflow
 uv tool install --editable .
-```
 
-La commande `bookflow` est immédiatement accessible dans votre terminal.
-
----
-
-## 🛠️ Commandes & Guide d'Utilisation
-
-### 1. `bookflow scan` — Auditer un répertoire
-Analyse l'état de votre bibliothèque, liste les formats, détecte les séries et identifie les métadonnées manquantes :
-```bash
+# 2. Auditer une bibliothèque
 bookflow scan "/Volumes/WD_BLACK/Media/books"
-```
 
-### 2. `bookflow inspect` — Inspection approfondie d'un livre
-Extrait et affiche l'ensemble des métadonnées internes, simule la recherche Open Library et montre le nommage normalisé calculé :
-```bash
-bookflow inspect "/chemin/vers/Bernard.Minier.2020.Le.Commandant.Servaz.T6.La.Vallee.FRENCH.Epub-NoGRP.epub"
-```
-
-### 3. `bookflow organize` — Normaliser et ranger
-Par défaut, `bookflow organize` s'exécute en **mode simulation sécurisé (`--dry-run`)** :
-
-```bash
-# Simulation sans toucher aux fichiers
-bookflow organize "/Volumes/WD_BLACK/Media/books/Sans soleil 2T"
-
-# Rangement physique effectif (copie ou déplacement)
-bookflow organize "/Volumes/WD_BLACK/Media/books/Sans soleil 2T" --target "/Volumes/WD_BLACK/Media/books_clean" --execute
-
-# Rangement avec mise à jour automatique des métadonnées internes (actif par défaut)
-bookflow organize "/source/books" --target "/clean/books" --execute
-
-# Rangement sans toucher aux métadonnées internes des fichiers
-bookflow organize "/source/books" --target "/clean/books" --execute --no-write-metadata
-```
-
-#### Options clés :
-| Option | Rôle | Valeur par défaut |
-| :--- | :--- | :--- |
-| `--dry-run / --execute` | Protection anti-erreur (simulation vs exécution réelle) | `--dry-run` |
-| `--target / -t` | Répertoire de destination (ou sur place si omis) | Répertoire source |
-| `--mode / -m` | Action physique : `move` (déplacement) ou `copy` (copie) | `move` |
-| `--structure / -s` | Arborescence : `hierarchical` (`Auteur/Série/Livre`) ou `flat` | `hierarchical` |
-| `--enrich / --no-enrich` | Interrogation externe d'Open Library si nécessaire | `--enrich` |
-| `--write-metadata / --no-write-metadata` | Réécriture atomique des métadonnées internes complètes (EPUB & PDF) | `--write-metadata` (`True`) |
-| `--author-format / -a` | Format auteur : `full` (`Prénom Nom`), `last` (`Nom`), `last-first` | `full` |
-| `--preserve-accents` | Conserver les accents dans les noms de fichiers | `True` |
-| `--naming-style / -n` | Style de nommage : `standard`, `bracket`, `posix` | `standard` |
-
-
-### 4. `bookflow lookup` — Interroger l'API Open Library
-Recherche directe sur les millions d'œuvres répertoriées par Internet Archive :
-```bash
-bookflow lookup "Fondation" --author "Isaac Asimov"
-```
-
----
-
-## 🧪 Tests & Qualité de Code
-
-Le projet est testé unitairement avec `pytest` :
-```bash
+# 3. Lancer la suite de tests
 uv run pytest -v
 ```
 
-Tests couverts :
-- Détection et nettoyage des releases scene (groupes de release, tags de codec, numéros de tomes `T1`, `T01`, `Tome 6`).
-- Normalisation et extraction des noms d'auteurs (particules, auteurs multiples, inversion nom/prénom).
-- Casing intelligent des titres francophones et anglophones (`stop-words` respectés).
-- Cache SQLite Open Library et tolérance aux pannes réseau.
-- Écriture atomique sécurisée dans les fichiers EPUB sans corruption d'archive.
+---
+
+## 🛠️ Commandes
+
+| Commande | Usage |
+| :--- | :--- |
+| `bookflow scan <DIR>` | Audite un répertoire, liste les formats, séries et métadonnées manquantes |
+| `bookflow inspect <FILE>` | Extrait les métadonnées internes, simule Open Library et affiche le nom calculé |
+| `bookflow organize <DIR>` | Simule (`--dry-run`) ou exécute (`--execute`) le classement et l'écriture de métadonnées |
+| `bookflow lookup <TITLE>` | Interroge directement l'API Open Library (`--author "..."`) |
+
+```bash
+# Simulation sécurisée (aucune modification)
+bookflow organize "/Volumes/WD_BLACK/Media/books/Sans soleil 2T"
+
+# Rangement physique + réécriture atomique des métadonnées internes
+bookflow organize "/source/books" --target "/clean/books" --execute
+
+# Options clés : --mode copy|move · --structure hierarchical|flat · --no-enrich · --no-write-metadata
+```
 
 ---
 
-## 📄 Licence
+## 🏗️ Architecture
 
-Distribué sous licence **MIT**. Voir [`LICENSE`](LICENSE) pour plus de détails.
+```mermaid
+flowchart TD
+    A["📁 Fichier Source (EPUB / PDF)"] --> B["🔍 Phase 1 : Extraction Interne<br/>(Dublin Core, Calibre OPF, EPUB3)"]
+    A --> C["🧩 Phase 2 : Parseur Heuristique<br/>(Tags scene, T1/Tome, Année)"]
+    B --> D["⚖️ Fusion & Arbitrage Métadonnées"]
+    C --> D
+    D --> E{"🌐 Métadonnées Complètes ?"}
+    E -- "Non / --enrich" --> F["🏛️ API Open Library<br/>(Search & Works, Cache SQLite)"]
+    E -- "Oui" --> G["✨ Normalisation Stricte"]
+    F --> G
+    G --> H["🏷️ Prénom Nom - Série T01 - Titre.epub"]
+    H --> I{"🛡️ Mode d'Exécution"}
+    I -- "--dry-run" --> J["📋 Rapport Prévisualisation Rich"]
+    I -- "--execute" --> K["🚀 Déplacement / Copie<br/>+ Écriture Métadonnées"]
+```
+
+---
+
+## 📖 Documentation
+
+- **[`CHANGELOG.md`](./CHANGELOG.md)** — Historique complet des versions (Keep a Changelog / SemVer).
+- **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Guide de contribution et conventions de commits.
+- **[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)** — Charte de la communauté.
+
+---
+
+## 🏆 Contributors
+
+<!-- CONTRIBDEX:START -->
+<p align="center">
+  <a href="https://github.com/Boblebol"><img src="./.contribdex/chibi/boblebol.svg" width="84" alt="Boblebol (HOLO · 99 pts)" /></a>
+</p>
+<p align="center"><sub><a href="https://github.com/Boblebol">@Boblebol</a></sub></p>
+<!-- CONTRIBDEX:END -->
+
+---
+
+## ⚖️ Licence & Crédits
+
+- **Licence :** Distribué sous licence [**MIT**](./LICENSE).
+- **Auteur :** Développé par [Alexandre Enouf (`@Boblebol`)](https://github.com/Boblebol) · [Portfolio](https://alexandre-enouf.fr).
