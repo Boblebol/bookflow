@@ -1,0 +1,20 @@
+name: ContribDex
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+jobs:
+  contribdex:
+    uses: Boblebol/contribdex/.github/workflows/reusable.yml@v1
+    with:
+      readme-mode: chibi
+      deploy-pages: false
+      no-binder: true

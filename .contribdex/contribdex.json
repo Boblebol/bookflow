@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T15:12:30.068Z",
+  "repo": {
+    "provider": "github",
+    "fullName": "Boblebol/bookflow",
+    "description": "CLI tool to organize ePub and PDF books, extract metadata and enrich via Open Library",
+    "primaryLanguage": "Python",
+    "stars": 0,
+    "url": "https://github.com/Boblebol/bookflow",
+    "latestRelease": null
+  },
+  "site": {
+    "theme": {
+      "preset": "collector",
+      "mode": "dark"
+    },
+    "project": {
+      "name": "BookFlow Studio",
+      "tagline": "Bibliographic CLI to audit, normalize, and enrich ePub & PDF libraries.",
+      "description": "Combines Dublin Core, scene release heuristics, and Open Library enrichment with safe dry-run previews.",
+      "homepage": "https://github.com/Boblebol/bookflow",
+      "links": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/Boblebol/bookflow"
+        }
+      ],
+      "highlights": [
+        "Python CLI",
+        "Open Library Cache",
+        "Dry-Run Safe"
+      ]
+    }
+  },
+  "nextSerial": 3,
+  "contributors": {
+    "github:10797812": {
+      "id": "github:10797812",
+      "login": "Boblebol",
+      "name": "Boblebol",
+      "bio": "Creator of BookFlow Studio — bibliographic organizer and metadata normalizer for e-readers.",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/10797812?v=4",
+      "profileUrl": "https://github.com/Boblebol",
+      "currentScore": 99,
+      "highestRarity": "holo",
+      "cards": [
+        {
+          "serial": 1,
+          "rarity": "common",
+          "stage": 0,
+          "evolvesFrom": null,
+          "hp": 50,
+          "type": "water",
+          "scoreAtUnlock": 1,
+          "attacks": [
+            {
+              "name": "Pipe Flow",
+              "cost": 1,
+              "damage": 20,
+              "metric": ""
+            },
+            {
+              "name": "Tidal Deploy",
+              "cost": 2,
+              "damage": 60,
+              "metric": ""
+            }
+          ],
+          "statsSnapshot": {
+            "commits": 1,
+            "prsMerged": 0,
+            "issuesClosed": 0,
+            "additions": 183,
+            "deletions": 7
+          },
+          "unlockedAt": "2026-12-15T15:12:30.068Z",
+          "releaseTag": null
+        },
+        {
+          "serial": 2,
+          "rarity": "holo",
+          "stage": 1,
+          "evolvesFrom": "Boblebol (Common)",
+          "hp": 100,
+          "type": "water",
+          "scoreAtUnlock": 99,
+          "attacks": [
+            {
+              "name": "Stream Tap",
+              "cost": 1,
+              "damage": 40,
+              "metric": ""
+            },
+            {
+              "name": "Tidal Deploy",
+              "cost": 2,
+              "damage": 110,
+              "metric": ""
+            }
+          ],
+          "statsSnapshot": {
+            "commits": 5,
+            "prsMerged": 3,
+            "issuesClosed": 0,
+            "additions": 3654,
+            "deletions": 140
+          },
+          "unlockedAt": "2026-12-15T15:12:30.068Z",
+          "releaseTag": null
+        }
+      ]
+    }
+  }
+}
