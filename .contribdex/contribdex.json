@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T15:12:30.068Z",
+  "generatedAt": "2026-12-15T15:16:30.188Z",
   "repo": {
     "provider": "github",
     "fullName": "Boblebol/bookflow",
@@ -33,7 +33,7 @@
       ]
     }
   },
-  "nextSerial": 3,
+  "nextSerial": 4,
   "contributors": {
     "github:10797812": {
       "id": "github:10797812",
@@ -42,8 +42,8 @@
       "bio": "Creator of BookFlow Studio — bibliographic organizer and metadata normalizer for e-readers.",
       "avatarUrl": "https://avatars.githubusercontent.com/u/10797812?v=4",
       "profileUrl": "https://github.com/Boblebol",
-      "currentScore": 99,
-      "highestRarity": "holo",
+      "currentScore": 114,
+      "highestRarity": "prism",
       "cards": [
         {
           "serial": 1,
@@ -107,6 +107,38 @@
             "deletions": 140
           },
           "unlockedAt": "2026-12-15T15:12:30.068Z",
+          "releaseTag": null
+        },
+        {
+          "serial": 3,
+          "rarity": "prism",
+          "stage": 2,
+          "evolvesFrom": "Boblebol (Holo)",
+          "hp": 140,
+          "type": "water",
+          "scoreAtUnlock": 114,
+          "attacks": [
+            {
+              "name": "Pipe Flow",
+              "cost": 2,
+              "damage": 50,
+              "metric": ""
+            },
+            {
+              "name": "Deep Sync",
+              "cost": 3,
+              "damage": 140,
+              "metric": ""
+            }
+          ],
+          "statsSnapshot": {
+            "commits": 7,
+            "prsMerged": 4,
+            "issuesClosed": 0,
+            "additions": 3762,
+            "deletions": 252
+          },
+          "unlockedAt": "2026-12-15T15:16:30.188Z",
           "releaseTag": null
         }
       ]

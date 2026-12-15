@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="116" viewBox="0 0 88 116" role="img" aria-label="Boblebol · HOLO · 99 pts">
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="116" viewBox="0 0 88 116" role="img" aria-label="Boblebol · PRISM · 114 pts">
   <defs>
     <linearGradient id="chibi-frame" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#bae6fd"/>
-      <stop offset="50%" stop-color="#f5d0fe"/>
-      <stop offset="100%" stop-color="#fde68a"/>
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
     <linearGradient id="chibi-body" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8de1ff"/>
-      <stop offset="100%" stop-color="#47a3e0"/>
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#090d18"/>
     </linearGradient>
     <linearGradient id="chibi-art" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38bdf8"/>
@@ -22,8 +22,8 @@
   </defs>
   <rect width="88" height="116" rx="11" fill="url(#chibi-frame)"/>
   <rect x="4" y="4" width="80" height="108" rx="8" fill="url(#chibi-body)"/>
-  <text x="9" y="15.5" fill="#041726" font-family="system-ui,sans-serif" font-size="7.2" font-weight="900">◆◆</text>
-  <text x="64" y="15" text-anchor="end" fill="#041726" fill-opacity="0.78" font-family="system-ui,sans-serif" font-size="6.4" font-weight="800">#002</text>
+  <text x="9" y="15.5" fill="#ffffff" font-family="system-ui,sans-serif" font-size="7.2" font-weight="900">★</text>
+  <text x="64" y="15" text-anchor="end" fill="#ffffff" fill-opacity="0.78" font-family="system-ui,sans-serif" font-size="6.4" font-weight="800">#003</text>
   <circle cx="74" cy="12.5" r="5.5" fill="#0369a1" stroke="#ffffff" stroke-width="0.9"/>
   <g transform="translate(70.2, 8.7) scale(0.475)" fill="#ffffff"><path d="M8 1.8C8 1.8 3.2 7 3.2 10.2a4.8 4.8 0 1 0 9.6 0C12.8 7 8 1.8 8 1.8z"/></g>
   <rect x="9" y="21" width="70" height="52" rx="7" fill="url(#chibi-art)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>
@@ -33,8 +33,8 @@
   <circle cx="44" cy="47" r="19" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4"/>
   <circle cx="44" cy="47" r="14.5" fill="#ffffff" fill-opacity="0.96"/>
   <text x="44" y="52" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13" font-weight="900">BO</text>
-  <text x="44" y="88" text-anchor="middle" fill="#041726" font-family="system-ui,sans-serif" font-size="9.2" font-weight="900">Boblebol</text>
-  <rect x="9" y="94" width="70" height="13" rx="6.5" fill="rgba(255,255,255,0.78)"/>
-  <text x="44" y="102.8" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="6.6" font-weight="800">HOLO · 99</text>
+  <text x="44" y="88" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="9.2" font-weight="900">Boblebol</text>
+  <rect x="9" y="94" width="70" height="13" rx="6.5" fill="rgba(0,0,0,0.42)"/>
+  <text x="44" y="102.8" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="6.6" font-weight="800">PRISM · 114</text>
   <rect x="4" y="4" width="80" height="108" rx="8" fill="url(#chibi-sheen)"/>
 </svg>
